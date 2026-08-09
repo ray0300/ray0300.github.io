@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RaiyuGames - Reviving the games we grew up with." />
+  <title>RaiyuGames</title>
+  <style>
+    :root{
+      --bg:#0d1117;
+      --panel:#151b23;
+      --panel-2:#1b2430;
+      --text:#f3f6fb;
+      --muted:#9aa7b6;
+      --accent:#7c8cff;
+      --accent-2:#9f7aea;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 20px 50px rgba(0,0,0,.28);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(124,140,255,.18), transparent 34%),
+        radial-gradient(circle at 90% 10%, rgba(159,122,234,.13), transparent 30%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    .wrap{
+      width:min(1080px, calc(100% - 36px));
+      margin:auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:22px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:1.05rem;
+    }
+
+    .logo{
+      width:38px;height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 8px 24px rgba(124,140,255,.3);
+      font-weight:900;
+      color:white;
+    }
+
+    nav a{
+      color:var(--muted);
+      margin-left:22px;
+      font-size:.95rem;
+    }
+
+    nav a:hover{color:var(--text)}
+
+    .hero{
+      padding:86px 0 72px;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+      color:#cbd5e1;
+      font-size:.86rem;
+      margin-bottom:20px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(2.7rem,7vw,5.6rem);
+      line-height:.98;
+      letter-spacing:-.045em;
+      max-width:760px;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,#ffffff 0%,#b9c1ff 45%,#c8a9ff 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .lead{
+      max-width:650px;
+      font-size:1.14rem;
+      color:var(--muted);
+      margin:24px 0 30px;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 18px;
+      border-radius:13px;
+      font-weight:700;
+      transition:.18s ease;
+      border:1px solid var(--border);
+    }
+
+    .btn.primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:white;
+      border:none;
+      box-shadow:0 12px 28px rgba(124,140,255,.24);
+    }
+
+    .btn.secondary{
+      background:rgba(255,255,255,.035);
+      color:#d7deea;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero-card{
+      min-height:360px;
+      border:1px solid var(--border);
+      border-radius:28px;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)),
+        var(--panel);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      padding:28px;
+    }
+
+    .board{
+      position:absolute;
+      inset:34px;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      grid-template-rows:repeat(5,1fr);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      overflow:hidden;
+      opacity:.88;
+    }
+
+    .cell{
+      border-right:1px solid rgba(255,255,255,.09);
+      border-bottom:1px solid rgba(255,255,255,.09);
+      position:relative;
+    }
+
+    .cell:nth-child(5n){border-right:none}
+    .cell:nth-last-child(-n+5){border-bottom:none}
+
+    .dot{
+      position:absolute;
+      width:14px;height:14px;
+      border-radius:50%;
+      transform:translate(-50%,-50%);
+      box-shadow:0 0 18px currentColor;
+    }
+
+    .p1{background:#7c8cff;color:#7c8cff}
+    .p2{background:#e79cff;color:#e79cff}
+
+    .dot.a{left:20%;top:20%}
+    .dot.b{left:60%;top:20%}
+    .dot.c{left:40%;top:60%}
+    .dot.d{left:80%;top:80%}
+
+    section{
+      padding:70px 0;
+    }
+
+    .section-title{
+      font-size:clamp(1.8rem,4vw,2.8rem);
+      margin:0 0 10px;
+      letter-spacing:-.03em;
+    }
+
+    .section-sub{
+      color:var(--muted);
+      margin:0 0 28px;
+      max-width:700px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card{
+      padding:24px;
+      border:1px solid var(--border);
+      border-radius:20px;
+      background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));
+    }
+
+    .card h3{margin:4px 0 8px}
+    .card p{margin:0;color:var(--muted)}
+
+    .game-card{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      align-items:center;
+      gap:26px;
+      padding:30px;
+      border-radius:24px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      box-shadow:var(--shadow);
+    }
+
+    .game-badge{
+      display:inline-block;
+      font-size:.82rem;
+      color:#cbd5e1;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+
+    .mini-board{
+      aspect-ratio:1;
+      border-radius:18px;
+      background:
+        linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),
+        linear-gradient(145deg,#202a38,#131923);
+      background-size:20% 20%;
+      border:1px solid rgba(255,255,255,.1);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .mini-board::after{
+      content:"";
+      position:absolute;
+      width:58%;height:40%;
+      left:20%;top:30%;
+      background:linear-gradient(135deg,rgba(124,140,255,.55),rgba(159,122,234,.42));
+      border-radius:18px 6px 20px 10px;
+      filter:drop-shadow(0 12px 20px rgba(0,0,0,.3));
+    }
+
+    footer{
+      padding:38px 0 46px;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+      font-size:.9rem;
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width:800px){
+      nav{display:none}
+      .hero{grid-template-columns:1fr;padding-top:54px}
+      .hero-card{min-height:280px}
+      .grid{grid-template-columns:1fr}
+      .game-card{grid-template-columns:1fr}
+      .mini-board{max-width:360px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">R</div>
+        <span>RaiyuGames</span>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#games">Games</a>
+        <a href="https://www.youtube.com/@RaiyuGames-rg" target="_blank" rel="noopener">YouTube</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">🎮 Indie games from Malaysia</div>
+          <h1><span class="gradient">Reviving the games we grew up with.</span></h1>
+          <p class="lead">
+            RaiyuGames brings simple childhood games and nostalgic ideas to mobile,
+            with a modern touch and easy-to-learn gameplay.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.raiyu.territorychess" target="_blank" rel="noopener">
+              View Territory Chess
+            </a>
+            <a class="btn secondary" href="#games">Explore games</a>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Abstract board game illustration">
+          <div class="board">
+            <div class="cell"><span class="dot p1 a"></span></div>
+            <div class="cell"></div>
+            <div class="cell"><span class="dot p2 b"></span></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+
+            <div class="cell"></div>
+            <div class="cell"><span class="dot p1 c"></span></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"><span class="dot p2 d"></span></div>
+
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 class="section-title">Small games. Familiar memories.</h2>
+        <p class="section-sub">
+          The idea is simple: take games many of us remember from school and childhood,
+          then rebuild them as clean, accessible mobile games.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>🕹️ Simple to play</h3>
+            <p>Easy rules, quick sessions, and gameplay you can understand in minutes.</p>
+          </div>
+          <div class="card">
+            <h3>🧠 Made for replay</h3>
+            <p>Classic ideas designed around strategy, competition, and repeat play.</p>
+          </div>
+          <div class="card">
+            <h3>🇲🇾 Built in Malaysia</h3>
+            <p>An indie game project inspired by the games we grew up playing.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="games">
+        <h2 class="section-title">Games</h2>
+        <p class="section-sub">More projects are on the way. Territory Chess is the first.</p>
+
+        <div class="game-card">
+          <div>
+            <span class="game-badge">Available on Android</span>
+            <h2 style="font-size:2.2rem;margin:14px 0 8px;">Territory Chess</h2>
+            <p style="color:var(--muted);margin:0 0 22px;">
+              A territory-based strategy board game inspired by a childhood paper-and-grid game.
+              Surround areas, outthink your opponent, and control the board.
+            </p>
+            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.raiyu.territorychess" target="_blank" rel="noopener">
+              Get it on Google Play
+            </a>
+          </div>
+          <div class="mini-board" aria-hidden="true"></div>
+        </div>
+      </section>
+
+
+      <section id="youtube">
+        <div class="game-card">
+          <div>
+            <span class="game-badge">▶ YouTube</span>
+            <h2 style="font-size:2.2rem;margin:14px 0 8px;">Follow RaiyuGames</h2>
+            <p style="color:var(--muted);margin:0 0 22px;">
+              Watch Territory Chess gameplay, new game projects, development updates,
+              and short videos about bringing childhood games to mobile.
+            </p>
+            <a class="btn primary" href="https://www.youtube.com/@RaiyuGames-rg" target="_blank" rel="noopener">
+              Visit RaiyuGames on YouTube
+            </a>
+          </div>
+          <div style="display:grid;place-items:center;min-height:220px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,#202a38,#131923);font-size:5rem;">
+            ▶
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-sub">
+          For support, feedback, or game-related enquiries, please use the contact email
+          listed on our Google Play developer profile.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 RaiyuGames. All rights reserved.</span>
+      <span>Made for players who miss the games they grew up with.</span>
+    </footer>
+  </div>
+</body>
+</html>
